@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef } from 'react'
 import { Menu, X } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { gsap } from 'gsap'
 import { useFeedback } from '@/components/FeedbackProvider'
 
@@ -26,7 +26,14 @@ export default function Navigation() {
       setScrolled(window.scrollY > 50)
     }
 
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setIsOpen(false)
+      }
+    }
+
     window.addEventListener('scroll', handleScroll)
+    window.addEventListener('resize', handleResize)
     
     if (navRef.current) {
       gsap.fromTo(navRef.current, 
@@ -43,7 +50,10 @@ export default function Navigation() {
       )
     }
 
-    return () => window.removeEventListener('scroll', handleScroll)
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleResize)
+    }
   }, [])
 
   const handleNavClick = (href: string) => {
@@ -84,7 +94,7 @@ export default function Navigation() {
         
         {/* Desktop Navigation */}
         <div className="hidden md:flex space-x-8">
-          {navItems.map((item, index) => (
+          {navItems.map((item) => (
             <motion.button
               key={item.name}
               onClick={() => handleNavClick(item.href)}
@@ -100,38 +110,49 @@ export default function Navigation() {
 
         {/* Mobile Menu Button */}
         <button
+          type="button"
           className="md:hidden z-50"
+          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isOpen}
+          aria-controls="mobile-navigation"
           onClick={() => { trigger(); setIsOpen(!isOpen) }}
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
 
         {/* Mobile Navigation */}
-        <div
-          className={`fixed top-0 right-0 h-full w-64 transform transition-transform duration-300 md:hidden z-40 ${
-            isOpen ? 'translate-x-0' : 'translate-x-full'
-          }`}
-          style={{
-            background: 'rgba(10, 10, 15, 0.95)',
-            backdropFilter: 'blur(20px)',
-            borderLeft: '1px solid rgba(255, 255, 255, 0.15)',
-            boxShadow: '-4px 0 24px rgba(0, 0, 0, 0.5)',
-          }}
-        >
-          <div className="flex flex-col pt-20 px-6 space-y-6">
-            {navItems.map((item) => (
-              <button
-                key={item.name}
-                onClick={() => handleNavClick(item.href)}
-                className="text-left text-lg font-medium text-white hover:text-primary-400 transition-colors py-2"
-              >
-                {item.name}
-              </button>
-            ))}
-          </div>
-        </div>
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              id="mobile-navigation"
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ duration: 0.3, ease: 'easeInOut' }}
+              className="fixed top-0 right-0 h-full w-64 md:hidden z-40"
+              style={{
+                background: 'rgba(10, 10, 15, 0.95)',
+                backdropFilter: 'blur(20px)',
+                borderLeft: '1px solid rgba(255, 255, 255, 0.15)',
+                boxShadow: '-4px 0 24px rgba(0, 0, 0, 0.5)',
+              }}
+            >
+              <div className="flex flex-col pt-20 px-6 space-y-6">
+                {navItems.map((item) => (
+                  <button
+                    key={item.name}
+                    type="button"
+                    onClick={() => handleNavClick(item.href)}
+                    className="text-left text-lg font-medium text-white hover:text-primary-400 transition-colors py-2"
+                  >
+                    {item.name}
+                  </button>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </nav>
   )
 }
-

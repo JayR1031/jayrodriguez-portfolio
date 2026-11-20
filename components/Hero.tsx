@@ -288,8 +288,8 @@ export default function Hero() {
             viewport={{ once: true }}
             transition={{ delay: 0.25, duration: 0.7, ease: "easeOut" }}
           >
-            Building and evaluating LLM systems for regulated, multilingual
-            domains.
+            Building and evaluating LLM systems, post-training workflows, and
+            reliable AI pipelines for regulated and multilingual domains.
           </motion.span>
         </motion.h1>
 
@@ -297,8 +297,9 @@ export default function Hero() {
           ref={subtitleRef}
           className="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-12 leading-relaxed"
         >
-          ML Engineer · Founder, Puente AI · AI Engineer @ diGenius AI · MS CS @
-          Northeastern
+          ML &amp; Research Engineer · LLM Evals, Post-Training &amp; RAG · MS
+          CS (ML/AI) @ Northeastern · AI Engineer @ diGenius AI · Founder,
+          Puente AI · Miami Lead, The AI Collective
         </p>
 
         <div

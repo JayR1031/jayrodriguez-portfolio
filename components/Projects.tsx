@@ -11,13 +11,42 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const projects = [
+type Project = {
+  title: string;
+  description: string;
+  tech: string[];
+  github?: string;
+  liveUrl?: string;
+  liveLabel?: string;
+  color: string;
+};
+
+const projects: Project[] = [
+  {
+    title: "Llama-3.2-3B QLoRA Fine-Tune for Product Price Estimation",
+    description:
+      "Fine-tuned meta-llama/Llama-3.2-3B using QLoRA (r=256, alpha=512, 4-bit NF4) via TRL SFTTrainer across 800,000 product prompt records (jayalexander/items_prompts_full) on an NVIDIA A100-40GB GPU. Tracked training loss, validation loss, entropy, and token accuracy across steps, isolating Step 6,200 (revision 1390048, validation loss 1.1195) as the optimal checkpoint before Epoch 3 overfitting/memorization onset, and evaluated on a test set ($40.37 MAE, 75.7% R2).",
+    tech: ["Python", "QLoRA", "TRL", "Llama 3.2", "Hugging Face", "Post-Training"],
+    github: "https://github.com/JayR1031",
+    liveUrl: "https://huggingface.co/jayalexander/price-2026-11-17_08.04.09",
+    liveLabel: "Model",
+    color: "from-violet-500 to-fuchsia-500",
+  },
+  {
+    title: "Receipts (Miami AI Hackathon)",
+    description:
+      "Multi-agent competitive-intelligence and verification workflow where claims require verified receipts (fetched page quotes or logged search results) checked by a deterministic, non-LLM code verifier on prices and numbers, paired with an iterative repair loop before marking claims verified.",
+    tech: ["Python", "Multi-Agent", "Verification", "RAG", "Hackathon"],
+    github: "https://github.com/JayR1031",
+    liveUrl: "https://receipts-landing-nine.vercel.app/",
+    color: "from-amber-500 to-orange-600",
+  },
   {
     title: "Puente AI: Trade-Compliance RAG (deployed)",
     description:
-      "Deployed retrieval-augmented generation system answering trade-compliance questions for the US-Latin America corridor. Live testbed for cross-lingual LLM compliance evaluation.",
+      "Deployed retrieval-augmented generation system answering trade-compliance questions for the US to Latin America corridor. Live testbed for cross-lingual LLM compliance evaluation across English, Spanish, and Portuguese.",
     tech: ["Python", "RAG", "LanceDB", "Google Cloud Run", "LLM Evaluation"],
-    link: "https://puenteai.ai",
+    liveUrl: "https://puenteai.ai",
     color: "from-cyan-500 to-blue-600",
   },
   {
@@ -32,32 +61,32 @@ const projects = [
     description:
       "Led frontend and cloud architecture on a 3-person team: Next.js UI, FastAPI backend, and VaultGemma (differentially private LLM) inference on ECS Fargate across 2 AZs, with PHI masking before inference, encrypted RDS PostgreSQL, Cognito auth, and Terraform-managed infrastructure.",
     tech: ["Next.js", "FastAPI", "AWS", "Terraform", "Differential Privacy"],
-    link: "https://github.com/CloudComputingMIA2025/team_awj",
+    github: "https://github.com/CloudComputingMIA2025/team_awj",
     color: "from-teal-500 to-blue-500",
-  },
-  {
-    title: "Multi-PDF RAG System",
-    description:
-      "Privacy-preserving document intelligence system that lets users query across multiple PDFs without sending data to external APIs. Built with local LLM inference, vector embeddings, and retrieval-augmented generation.",
-    tech: ["Python", "RAG", "LangChain", "ChromaDB", "Local LLM"],
-    link: "https://github.com/JayR1031/multi-pdf-rag",
-    color: "from-cyan-500 to-blue-600",
   },
   {
     title: "Reinforcement Language Model",
     description:
       "Character n-gram language model with reinforcement learning from human feedback.",
     tech: ["Python", "RLHF", "Reinforcement Learning", "NLP"],
-    link: "https://github.com/JayR1031/reinforcement-language-model",
+    github: "https://github.com/JayR1031/reinforcement-language-model",
     color: "from-orange-500 to-red-500",
   },
   {
     title: "Graphical Models Intent Classification",
     description:
-      "Bayesian Network & Hidden Markov Model implementation for customer intent classification and text denoising.",
+      "Bayesian Network and Hidden Markov Model implementation for customer intent classification and text denoising.",
     tech: ["Python", "Bayesian Networks", "HMM", "NLP"],
-    link: "https://github.com/JayR1031/graphical-models-intent-classification",
+    github: "https://github.com/JayR1031/graphical-models-intent-classification",
     color: "from-indigo-500 to-purple-500",
+  },
+  {
+    title: "Multi-PDF RAG System",
+    description:
+      "Privacy-preserving document intelligence system that lets users query across multiple PDFs without sending data to external APIs. Built with local LLM inference, vector embeddings, and retrieval-augmented generation.",
+    tech: ["Python", "RAG", "LangChain", "ChromaDB", "Local LLM"],
+    github: "https://github.com/JayR1031/multi-pdf-rag",
+    color: "from-cyan-500 to-blue-600",
   },
 ];
 
@@ -98,12 +127,9 @@ export default function Projects() {
       className="min-h-screen flex items-center justify-center py-20 px-6"
     >
       <div className="container mx-auto">
-        <h2 className="text-5xl md:text-6xl font-bold text-center mb-4 text-gradient">
+        <h2 className="text-5xl md:text-6xl font-bold text-center mb-16 text-gradient">
           Research & Projects
         </h2>
-        <p className="text-center text-gray-400 mb-16 text-lg">
-          Exploring AI, Machine Learning, and Software Engineering
-        </p>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, index) => (
@@ -140,36 +166,42 @@ export default function Projects() {
                   ))}
                 </div>
 
-                {project.link ? (
+                {(project.github || project.liveUrl) ? (
                   <div className="flex gap-4">
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2 glass-effect rounded-lg 
-                             hover:border-primary-500 border border-transparent 
-                             transition-all group/link"
-                    >
-                      <Github
-                        size={18}
-                        className="group-hover/link:text-primary-400"
-                      />
-                      <span className="text-sm">Code</span>
-                    </a>
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2 glass-effect rounded-lg 
-                             hover:border-primary-500 border border-transparent 
-                             transition-all group/link"
-                    >
-                      <ExternalLink
-                        size={18}
-                        className="group-hover/link:text-primary-400"
-                      />
-                      <span className="text-sm">View</span>
-                    </a>
+                    {project.github ? (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 px-4 py-2 glass-effect rounded-lg 
+                               hover:border-primary-500 border border-transparent 
+                               transition-all group/link"
+                      >
+                        <Github
+                          size={18}
+                          className="group-hover/link:text-primary-400"
+                        />
+                        <span className="text-sm">Code</span>
+                      </a>
+                    ) : null}
+                    {project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 px-4 py-2 glass-effect rounded-lg 
+                               hover:border-primary-500 border border-transparent 
+                               transition-all group/link"
+                      >
+                        <ExternalLink
+                          size={18}
+                          className="group-hover/link:text-primary-400"
+                        />
+                        <span className="text-sm">
+                          {project.liveLabel || "Live site"}
+                        </span>
+                      </a>
+                    ) : null}
                   </div>
                 ) : null}
               </Reveal>

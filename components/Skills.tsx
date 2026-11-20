@@ -12,7 +12,7 @@ if (typeof window !== 'undefined') {
 const skillCategories = [
   {
     title: 'ML & NLP',
-    skills: ['Python', 'PyTorch', 'scikit-learn', 'NumPy', 'pandas', 'Hugging Face', 'LangChain', 'RAG', 'LLM Evaluation'],
+    skills: ['Python', 'PyTorch', 'scikit-learn', 'NumPy', 'pandas', 'Hugging Face', 'TRL', 'QLoRA', 'LangChain', 'RAG', 'LLM Evaluation', 'Post-Training'],
     color: 'from-purple-500 to-pink-500',
   },
   {
@@ -98,19 +98,6 @@ export default function Skills() {
               </div>
             </Reveal>
           ))}
-        </div>
-
-        <div className="mt-16 text-center">
-          <div className="inline-block glass-card p-8 rounded-2xl">
-            <p className="text-lg text-gray-300 mb-4">
-              Continuously learning and exploring new technologies
-            </p>
-            <div className="flex justify-center gap-2">
-              <div className="w-2 h-2 bg-primary-400 rounded-full animate-pulse" />
-              <div className="w-2 h-2 bg-primary-400 rounded-full animate-pulse delay-75" />
-              <div className="w-2 h-2 bg-primary-400 rounded-full animate-pulse delay-150" />
-            </div>
-          </div>
         </div>
       </div>
     </section>

@@ -6,13 +6,13 @@ import FeedbackProvider from '@/components/FeedbackProvider'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Jay Rodriguez | ML Engineer | LLM systems for regulated domains',
-  description: 'Jay Rodriguez | ML Engineer | LLM systems for regulated domains',
-  keywords: ['Jay Rodriguez', 'Machine Learning', 'LLM', 'NLP', 'ML Engineer', 'Northeastern'],
+  title: 'Jay Rodriguez | ML & Research Engineer | LLM Evals, Post-Training & RAG',
+  description: 'ML & Research Engineer building and evaluating LLM systems, post-training workflows, and reliable AI pipelines for regulated and multilingual domains.',
+  keywords: ['Jay Rodriguez', 'Machine Learning', 'LLM Evaluation', 'Post-Training', 'RAG', 'QLoRA', 'ML Engineer', 'Northeastern'],
   authors: [{ name: 'Jay Rodriguez' }],
   openGraph: {
-    title: 'Jay Rodriguez | ML Engineer | LLM systems for regulated domains',
-    description: 'Jay Rodriguez | ML Engineer | LLM systems for regulated domains',
+    title: 'Jay Rodriguez | ML & Research Engineer | LLM Evals, Post-Training & RAG',
+    description: 'ML & Research Engineer building and evaluating LLM systems, post-training workflows, and reliable AI pipelines for regulated and multilingual domains.',
     type: 'website',
   },
 }

@@ -99,26 +99,31 @@ export default function About() {
             <p className="text-lg text-gray-300 leading-relaxed">
               I build and evaluate LLM systems for industries where a wrong
               answer has consequences: customs and trade compliance, healthcare,
-              cross-border payments. At diGenius AI I shipped a zero-to-one
-              enterprise AI platform for multi-unit restaurant operators:
-              retrieval-augmented generation over 3,000+ corporate records on
-              LangChain and Azure AI Foundry, four production apps, 500+
-              automated deployments, and CI/CD security gates that block
-              vulnerable dependencies before release. At Puente AI, which I
-              founded, I run a deployed RAG system (LanceDB, Google Cloud Run)
-              answering trade-compliance questions for the US-Latin America
-              corridor. It doubles as the testbed for my research question: how
-              LLM compliance behavior degrades across English, Spanish, and
-              Portuguese in regulated settings, which I&apos;m pursuing this
-              fall through the Algoverse AI Research program.
+              and cross-border payments. At diGenius AI I ship an enterprise AI
+              platform (Portal, Buying, Brain, Cash Recon) with RAG over 3,000+
+              corporate records on LangChain and Azure AI Foundry, automated
+              deployments, and CI/CD security gates with Trivy and Gitleaks. At
+              Puente AI, which I founded, I run a trade-compliance and
+              payment-routing platform for the US to Latin America corridor
+              using RAG (LanceDB, Google Cloud Run). It also serves as a
+              testbed for evaluating cross-lingual LLM compliance behavior
+              across English, Spanish, and Portuguese.
             </p>
 
             <p className="text-lg text-gray-300 leading-relaxed">
-              I came to machine learning from the customer&apos;s side. A degree
-              in supply-chain management, then six years selling
+              I came to machine learning from the customer&apos;s side: a
+              degree in supply-chain management, then six years selling
               compliance-driven products to restaurants, law firms, healthcare
-              providers, and financial institutions, the people whose problems
-              I now build for. That&apos;s why my research question exists.
+              providers, and financial institutions. That domain context shapes
+              my work at Mercor Intelligence, where I evaluate frontier-model
+              outputs across generalist, healthcare, and power-user domains
+              with rubric-based scoring and preference judgments, and through
+              Algoverse AI Research on cross-lingual LLM compliance and AI
+              safety/interpretability. I am completing an MS in Computer
+              Science (ML/AI concentration, expected 2027) at Northeastern
+              University, serve on the Graduate Student Advisory Board, and
+              serve as Miami Lead for The AI Collective. I previously founded
+              and led INIT at Northeastern Miami as Founding Chapter President.
             </p>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-8">
@@ -128,7 +133,7 @@ export default function About() {
                   <span className="hidden sm:inline">Northeastern</span>
                   <span className="sm:hidden">NEU</span>
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-400 break-words">Grad Student</p>
+                <p className="text-xs sm:text-sm text-gray-400 break-words">MS CS (ML/AI)</p>
               </div>
               <div className="glass-card p-3 sm:p-4 rounded-lg min-w-0">
                 <MapPin className="w-6 h-6 sm:w-8 sm:h-8 text-primary-400 mb-2" />
@@ -150,7 +155,7 @@ export default function About() {
                     rel="noopener noreferrer"
                     className="hover:text-primary-300 transition-colors break-words"
                   >
-                    <span className="hidden sm:inline">Miami Chapter Lead</span>
+                    <span className="hidden sm:inline">Miami Lead</span>
                     <span className="sm:hidden">Miami Lead</span>
                   </a>
                 </p>
@@ -190,13 +195,6 @@ export default function About() {
             </div>
           </div>
         </Reveal>
-
-        <div className="mt-16 text-center">
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-            Open to ML engineer and research engineer roles in LLM evaluation
-            and post-training. Let&apos;s talk.
-          </p>
-        </div>
       </div>
     </section>
   );
